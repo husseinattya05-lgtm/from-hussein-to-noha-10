@@ -52,13 +52,13 @@ video {
 </head>
 <body>
 
-<div id="text"></div>
+<div id="text">tap anywhere...</div>
 
-<video id="video" controls>
+<video id="video" controls preload="auto">
   <source src="video.mp4" type="video/mp4">
 </video>
 
-<audio id="heart" src="heartbeat.mp3"></audio>
+<audio id="heart" src="heartbeat.mp3" preload="auto"></audio>
 
 <script>
 
@@ -66,7 +66,6 @@ const text = document.getElementById("text");
 const video = document.getElementById("video");
 const heart = document.getElementById("heart");
 
-// 👀 اسمها
 const name = "NOHA";
 
 // رموز عشوائية
@@ -80,11 +79,11 @@ function randomText(length = 40) {
 }
 
 // glitch
-function glitchText(duration = 3000) {
+function glitchText(duration = 2000) {
   text.classList.add("glitch");
 
   const interval = setInterval(() => {
-    text.innerText = randomText(50);
+    text.innerText = randomText(40);
   }, 50);
 
   setTimeout(() => {
@@ -94,7 +93,7 @@ function glitchText(duration = 3000) {
 }
 
 // typing
-function typeText(content, speed = 60) {
+function typeText(content, speed = 50) {
   let i = 0;
   text.innerText = "";
 
@@ -105,51 +104,49 @@ function typeText(content, speed = 60) {
   }, speed);
 }
 
-// 🎬 السيناريو
+// إظهار الفيديو
+function showVideo() {
+  heart.pause();
+  text.innerText = "";
+  video.style.opacity = 1;
+  video.play().catch(() => {});
+}
+
+// السيناريو 🔥
 function startSequence() {
 
-  // ❤️ heartbeat
+  // تجهيز الفيديو
+  video.load();
+
+  // heartbeat
   heart.volume = 0.4;
   heart.play();
 
-  // chaos
-  setTimeout(() => {
-    glitchText(3000);
-  }, 1000);
+  // glitch سريع
+  glitchText(2000);
 
   setTimeout(() => {
-    glitchText(2000);
-  }, 5000);
+    glitchText(1500);
+  }, 2500);
 
-  // 👀 اسمها يظهر
+  // نصوص
   setTimeout(() => {
     typeText("searching database...");
-  }, 8000);
+  }, 4000);
 
   setTimeout(() => {
     typeText("target found: " + name);
-  }, 10000);
+  }, 5500);
 
-  setTimeout(() => {
-    typeText("accessing memories...");
-  }, 12000);
-
-  // الجملة الأساسية
   setTimeout(() => {
     typeText("you were not supposed to see this...");
-  }, 14500);
+  }, 7500);
 
-  // pause
-  setTimeout(() => {
-    text.innerText = "";
-  }, 17000);
+  // 💥 الفيديو يظهر بسرعة
+  setTimeout(showVideo, 9500);
 
-  // 💥 الفيديو
-  setTimeout(() => {
-    heart.pause();
-    video.style.opacity = 1;
-    video.play();
-  }, 19000);
+  // fallback لو النت بطيء
+  setTimeout(showVideo, 12000);
 }
 
 // تشغيل بالضغط
