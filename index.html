@@ -19,10 +19,12 @@ body {
 
 /* النص */
 #text {
-  font-size: 36px;
+  font-size: 34px;
   text-align: center;
   letter-spacing: 2px;
   white-space: pre-wrap;
+  z-index: 2;
+  position: relative;
 }
 
 /* الفيديو */
@@ -33,9 +35,10 @@ video {
   border-radius: 12px;
   opacity: 0;
   transition: opacity 1.5s;
+  z-index: 1;
 }
 
-/* glitch */
+/* glitch effect */
 .glitch {
   animation: glitch 0.15s infinite;
 }
@@ -54,21 +57,21 @@ video {
 
 <div id="text">tap anywhere...</div>
 
-<video id="video" controls preload="auto">
+<video id="video" controls>
   <source src="video.mp4" type="video/mp4">
 </video>
 
 <audio id="heart" src="heartbeat.mp3" preload="auto"></audio>
 
 <script>
-
 const text = document.getElementById("text");
 const video = document.getElementById("video");
 const heart = document.getElementById("heart");
 
-const name = "NOHA";
+// ✏️ ضع الاسم هنا
+const name = "NOHA"; // غيره حسب رغبتك 😏
 
-// رموز عشوائية
+// توليد نصوص عشوائية
 function randomText(length = 40) {
   const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
   let result = "";
@@ -78,12 +81,11 @@ function randomText(length = 40) {
   return result;
 }
 
-// glitch
-function glitchText(duration = 2000) {
+// glitch effect
+function glitchText(duration = 3000) {
   text.classList.add("glitch");
-
   const interval = setInterval(() => {
-    text.innerText = randomText(40);
+    text.innerText = randomText(50);
   }, 50);
 
   setTimeout(() => {
@@ -92,11 +94,10 @@ function glitchText(duration = 2000) {
   }, duration);
 }
 
-// typing
-function typeText(content, speed = 50) {
+// كتابة نصوص كأنها typing
+function typeText(content, speed = 60) {
   let i = 0;
   text.innerText = "";
-
   const interval = setInterval(() => {
     text.innerText += content[i];
     i++;
@@ -104,54 +105,37 @@ function typeText(content, speed = 50) {
   }, speed);
 }
 
-// إظهار الفيديو
-function showVideo() {
-  heart.pause();
-  text.innerText = "";
-  video.style.opacity = 1;
-  video.play().catch(() => {});
-}
-
-// السيناريو 🔥
+// السيناريو الكامل
 function startSequence() {
 
-  // تجهيز الفيديو
-  video.load();
-
-  // heartbeat
+  // ✅ تشغيل heartbeat بعد الضغط
   heart.volume = 0.4;
-  heart.play();
+  heart.play().catch(err => console.warn("Audio playback blocked:", err));
 
-  // glitch سريع
-  glitchText(2000);
+  // glitch الأول
+  setTimeout(() => { glitchText(3000); }, 1000);
+  setTimeout(() => { glitchText(2000); }, 5000);
 
+  // typing النصوص
+  setTimeout(() => { typeText("searching database..."); }, 8000);
+  setTimeout(() => { typeText("target found: " + name); }, 10000);
+  setTimeout(() => { typeText("accessing memories..."); }, 12000);
+  setTimeout(() => { typeText("you were not supposed to see this..."); }, 14500);
+
+  // مسح النص قبل الفيديو
+  setTimeout(() => { text.innerText = ""; }, 17000);
+
+  // عرض الفيديو بأمان
   setTimeout(() => {
-    glitchText(1500);
-  }, 2500);
-
-  // نصوص
-  setTimeout(() => {
-    typeText("searching database...");
-  }, 4000);
-
-  setTimeout(() => {
-    typeText("target found: " + name);
-  }, 5500);
-
-  setTimeout(() => {
-    typeText("you were not supposed to see this...");
-  }, 7500);
-
-  // 💥 الفيديو يظهر بسرعة
-  setTimeout(showVideo, 9500);
-
-  // fallback لو النت بطيء
-  setTimeout(showVideo, 12000);
+    heart.pause();
+    video.style.opacity = 1;
+    video.load(); // نتأكد إنه محمّل
+    video.play().catch(err => console.warn("Video playback failed:", err));
+  }, 19000);
 }
 
-// تشغيل بالضغط
+// تشغيل sequence عند الضغط مرة واحدة فقط
 document.body.addEventListener("click", startSequence, { once: true });
-
 </script>
 
 </body>
