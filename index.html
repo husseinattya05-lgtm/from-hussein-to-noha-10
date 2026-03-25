@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Again for us 🤍</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  color: #00ff9d;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* النص */
+#text {
+  font-size: 36px;
+  text-align: center;
+  letter-spacing: 2px;
+  white-space: pre-wrap;
+}
+
+/* الفيديو */
+video {
+  position: absolute;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+/* glitch */
+.glitch {
+  animation: glitch 0.15s infinite;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, -3px); }
+  100% { transform: translate(2px, 3px); }
+}
+</style>
+
+</head>
+<body>
+
+<div id="text"></div>
+
+<video id="video" controls>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<audio id="heart" src="heartbeat.mp3"></audio>
+
+<script>
+
+const text = document.getElementById("text");
+const video = document.getElementById("video");
+const heart = document.getElementById("heart");
+
+// 👀 اسمها
+const name = "NOHA";
+
+// رموز عشوائية
+function randomText(length = 40) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    result += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return result;
+}
+
+// glitch
+function glitchText(duration = 3000) {
+  text.classList.add("glitch");
+
+  const interval = setInterval(() => {
+    text.innerText = randomText(50);
+  }, 50);
+
+  setTimeout(() => {
+    clearInterval(interval);
+    text.classList.remove("glitch");
+  }, duration);
+}
+
+// typing
+function typeText(content, speed = 60) {
+  let i = 0;
+  text.innerText = "";
+
+  const interval = setInterval(() => {
+    text.innerText += content[i];
+    i++;
+    if (i >= content.length) clearInterval(interval);
+  }, speed);
+}
+
+// 🎬 السيناريو
+function startSequence() {
+
+  // ❤️ heartbeat
+  heart.volume = 0.4;
+  heart.play();
+
+  // chaos
+  setTimeout(() => {
+    glitchText(3000);
+  }, 1000);
+
+  setTimeout(() => {
+    glitchText(2000);
+  }, 5000);
+
+  // 👀 اسمها يظهر
+  setTimeout(() => {
+    typeText("searching database...");
+  }, 8000);
+
+  setTimeout(() => {
+    typeText("target found: " + name);
+  }, 10000);
+
+  setTimeout(() => {
+    typeText("accessing memories...");
+  }, 12000);
+
+  // الجملة الأساسية
+  setTimeout(() => {
+    typeText("you were not supposed to see this...");
+  }, 14500);
+
+  // pause
+  setTimeout(() => {
+    text.innerText = "";
+  }, 17000);
+
+  // 💥 الفيديو
+  setTimeout(() => {
+    heart.pause();
+    video.style.opacity = 1;
+    video.play();
+  }, 19000);
+}
+
+// تشغيل بالضغط
+document.body.addEventListener("click", startSequence, { once: true });
+
+</script>
+
+</body>
+</html>
